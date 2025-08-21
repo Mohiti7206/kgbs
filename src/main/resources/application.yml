@@ -1,0 +1,33 @@
+server:
+  port: 9006
+
+spring:
+  application:
+    name: AUTH-SERVICE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/akpms_prod?useSSL=false&zeroDateTimeBehavior=convertToNull
+    username: munish
+    password: Login@#11
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    test-while-idle: true
+    validation-query: SELECT 1
+    initialization-mode: never
+    platform: mysql
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.security.oauth2.server: DEBUG
+    org.springframework.web.filter: DEBUG
+
